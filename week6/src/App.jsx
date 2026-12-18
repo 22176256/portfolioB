@@ -1,3 +1,4 @@
+import ProductCard from './components/ProductCard.jsx';
 import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
 // TODO Task 1: import ProductCard here
@@ -20,6 +21,12 @@ function App() {
   return (
     <div className="app">
       <Header title="Product Directory" />
+      <ProductCard
+  title="CK One"
+  category="fragrances"
+  stock="5"
+  availabilityStatus="Low Stock"
+/>
       
 
         {/*Task 1: render a single <ProductCard /> with hardcoded props to test it.
