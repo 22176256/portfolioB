@@ -68,19 +68,13 @@ function displayProducts(products) {
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
 async function loadProducts() {
-  // TODO Task 3: call fetchProducts() and pass the result to displayProducts()
-  //
-  // TODO Task 4: wrap everything in a try/catch block.
-  //              In the catch block, call showError() with a friendly message —
-  //              do not show the raw error object to the product.
-  //
-  // TODO Task 5: call showLoading() before the try block.
-  //              Add a finally block that calls hideLoading().
+  const products = await fetchProducts();
+  displayProducts(products);
 }
 
 
 // ── Initialisation ───────────────────────────────────────────────────────────
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
-
+loadProducts();
 
