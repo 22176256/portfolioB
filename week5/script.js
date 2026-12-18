@@ -88,7 +88,7 @@ loadProducts();
 
 // Task 6 - Fetch Dog
 async function fetchDog() {
-  const response = await fetch('https://dog.ceo/api/breeds/image/random');
+const response = await fetch('https://dog.ceo/api/breeds/image/random');
 
   if (!response.ok) {
     throw new Error('Server returned ' + response.status);
