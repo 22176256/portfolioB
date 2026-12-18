@@ -6,14 +6,14 @@ function ProductCard({ title, category, stock, availabilityStatus }) {
 
       <span className="stock">{stock}</span>
 
-      {/* TODO Exercise 2: beauty/fragrance category badge — use a ternary expression
-            Beauty:   <span className="badge beauty">Beauty</span>
-            Fragrances: <span className="badge fragrances">Fragrances</span>  */}
+     {category === 'beauty'
+  ? <span className="badge beauty">Beauty</span>
+  : <span className="badge fragrances">Fragrances</span>
+}
 
-      {/* TODO Exercise 2: lowstock badge — only show when availabilityStatus === 'Low Stock'
-            Use the && short-circuit pattern:
-            {availabilityStatus === 'Low Stock' && <span className="badge lowstock">Low Stock</span>} */}
-
+    {availabilityStatus === 'Low Stock' && (
+  <span className="badge lowstock">Low Stock</span>
+)}
     </div>
   );
 }
