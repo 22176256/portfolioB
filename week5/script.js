@@ -85,3 +85,52 @@ async function loadProducts() {
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
 loadProducts();
+
+// Task 6 - Fetch Dog
+async function fetchDog() {
+  const response = await fetch('https://dog.ceo/api/breeds/image/random');
+
+  if (!response.ok) {
+    throw new Error('Server returned ' + response.status);
+  }
+
+  const data = await response.json();
+
+  return data;
+}
+function displayDog(data) {
+  const container = document.getElementById('dog-output');
+
+  container.innerHTML = '';
+
+  const breed = data.message.split('/breeds/')[1].split('/')[0];
+
+  const caption = document.createElement('p');
+  caption.className = 'breed-caption';
+  caption.textContent = breed;
+
+  const image = document.createElement('img');
+  image.src = data.message;
+  image.alt = breed;
+
+  container.appendChild(caption);
+  container.appendChild(image);
+}
+async function loadDog() {
+  const loading = document.getElementById('dog-loading');
+  const error = document.getElementById('dog-error');
+
+  loading.style.display = 'block';
+  error.style.display = 'none';
+
+  try {
+    const data = await fetchDog();
+    displayDog(data);
+  } catch (err) {
+    error.textContent = 'Unable to load dog picture. Please try again.';
+    error.style.display = 'block';
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+document.getElementById('dog-btn').addEventListener('click', loadDog);
