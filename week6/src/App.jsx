@@ -1,6 +1,7 @@
-import ProductCard from './components/ProductCard.jsx';
+import ProductList from'./components/ProductList.jsx';
 import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
+import ProductCard from './components/ProductCard.jsx';
 // TODO Task 1: import ProductCard here
 // TODO Task 3: import ProductList here
 // TODO Task 4: import ProductStats here
@@ -21,12 +22,11 @@ function App() {
   return (
     <div className="app">
       <Header title="Product Directory" />
-      <ProductCard
-  title="CK One"
-  category="fragrances"
-  stock="5"
-  availabilityStatus="Low Stock"
-/>
+     <ProductList products={
+      PRODUCTS
+     }
+     />
+
       
 
         {/*Task 1: render a single <ProductCard /> with hardcoded props to test it.
