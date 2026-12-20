@@ -1,3 +1,4 @@
+import ProductStats from './components/ProductStats.jsx';
 import ProductList from'./components/ProductList.jsx';
 import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
@@ -22,6 +23,7 @@ function App() {
   return (
     <div className="app">
       <Header title="Product Directory" />
+      <ProductStats products={PRODUCTS} />
      <ProductList products={
       PRODUCTS
      }
