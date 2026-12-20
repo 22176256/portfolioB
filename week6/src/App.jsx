@@ -18,7 +18,9 @@ const PRODUCTS = [
 ];
 
 function App() {
-  // TODO Task 5: derive beautyProducts here using .filter()
+  const beautyProducts = PRODUCTS.filter(
+    product => product.category ==='beauty'
+  );
 
   return (
     <div className="app">
@@ -28,6 +30,8 @@ function App() {
       PRODUCTS
      }
      />
+     <h2>Beauty Products</h2>
+     <ProductList products={beautyProducts}/>
 
       
 
